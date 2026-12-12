@@ -147,15 +147,15 @@ CLASS z2ui5_cl_layo_context DEFINITION
       RETURNING
         VALUE(result) TYPE REF TO data.
 
+    "! Raises z2ui5_cx_layo_error when the exit refuses the value or does not exist -
+    "! VALUE is then left as it was
     CLASS-METHODS conv_exit
       IMPORTING
         convexit TYPE clike
         output   TYPE abap_bool DEFAULT abap_false
         from     TYPE any       OPTIONAL
       CHANGING
-        value    TYPE data
-      RAISING
-        z2ui5_cx_layo_error.
+        value    TYPE data.
 
     CLASS-METHODS rtti_check_clike
       IMPORTING
