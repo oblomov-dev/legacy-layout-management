@@ -284,9 +284,10 @@ CLASS ltcl_xml_builder IMPLEMENTATION.
 
   METHOD client_for.
 
-    mo_action = NEW #( val = NEW z2ui5_cl_ui5_handler( val = `` ) ).
+    DATA(lo_handler) = NEW z2ui5_cl_ui5_handler( `` ).
+    mo_action = NEW #( lo_handler ).
     mo_action->mo_app->mo_app = app.
-    mi_client = NEW z2ui5_cl_ui5_client( action = mo_action ).
+    mi_client = NEW z2ui5_cl_ui5_client( mo_action ).
 
   ENDMETHOD.
 
